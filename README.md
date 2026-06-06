@@ -1,20 +1,73 @@
-# full-stack-app-to-prod
+# React + TypeScript + Vite
 
-This repository contains the source code for full-stack to Production Ready. We learn from the fundamentals and be AI assisted in the process.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 📹 Table of Contents
+Currently, two official plugins are available:
 
-### Phase 0 - Prerequisites
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- Git and GitHub
-- Working with a Code Editor
-- JavaScript Fundamentals
-- TypeScript Fundamentals
-- CSS Basics
+## React Compiler
 
-### Phase 1: React Foundations
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- **`01: Introduction- Vibe Coding vs Real Engineering`** - [Watch Video](https://youtu.be/sR_LMW15-bM) || [Source Code](https://github.com/tapascript/full-stack-vibe-to-prod/blob/main/01-intro-vibe-to-prod/README.md)
-- **`02: Front-End Project Setup`** - [Watch Video](https://youtu.be/yP4k5fsPMqs) || [Source Code](https://github.com/tapascript/full-stack-vibe-to-prod/blob/main/02-front-end-project-setup/README.md)
-- **`03: React Component Architecture & JSX`** - [Watch Video](https://www.youtube.com/watch?v=O4ipA69JY6w) || [Source Code](https://github.com/tapascript/full-stack-vibe-to-prod/blob/main/03-react-components-architecture/README.md)
-- **`04: MASTER React STATE to Use It Like a PRO`** - [Watch Video](https://youtu.be/D7Ww4tFD1GE) || [Source Code](https://github.com/tapascript/full-stack-vibe-to-prod/blob/main/04-state/README.md)
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
